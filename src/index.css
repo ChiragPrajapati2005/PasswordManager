@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer components{
+  .mycontainer{
+    @apply container px-40 py-16 mx-auto
+  }
+}
+.position{
+      position: relative;
+    left: 400px;
+    top: 33px;
+}
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e7eb; /* gray-200 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #16a34a; /* green-600 */
+  border-radius: 10px;
+}

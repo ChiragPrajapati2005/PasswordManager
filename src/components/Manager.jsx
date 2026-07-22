@@ -12,7 +12,7 @@ const Manager = () => {
   const passwordref = useRef();
 
   const getpasswords = async ()=>{
-    let res = await fetch("http://localhost:3000/")
+    let res = await fetch("https://passwordmanager-yoe6.onrender.com")
     let passwords = await res.json();
     setpasswordArray(passwords);
     console.log(passwords)

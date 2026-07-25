@@ -13,7 +13,7 @@ const Navbar = () => {
         <a className='hover:font-bold' href="/about"><li>About</li></a>
         <a className='hover:font-bold' href="/contact"><li>Contact</li></a>
       </ul> */}
-      <a href="https://github.com/ChiragPrajapati2005/passOP---your-own-password-manager" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/ChiragPrajapati2005/PasswordManager" target="_blank" rel="noopener noreferrer">
         <button className='text-white bg-green-600 my-5 rounded-full px-2.5 flex gap-2 items-center cursor-pointer ring-1 ring-white'><img className='w-10 p-1 ' src="public/github-logo.png" alt="" />
           <span className='font-bold flex '>Github</span></button>
       </a>

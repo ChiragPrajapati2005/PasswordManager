@@ -53,43 +53,51 @@ const Manager = () => {
       passwordref.current.type = "text";
       ref.current.src = "public/hidden.png";
     }
-  };
+  }
 
   const savepassword = async () => {
-    if(form.site.length > 3 && form.username.length > 3 && form.password.length > 3){
+  if (
+    form.site.length > 3 &&
+    form.username.length > 3 &&
+    form.password.length > 3
+  ) {
+    try {
+      const newentry = { ...form, id: uuidv4() };
 
-      const newentry = {...form , id : uuidv4()};
-      await fetch("http://localhost:3000/", {method : "POST" , headers : {"Content-Type" : "application/json"}, body : JSON.stringify(newentry)})
-      toast("Password Saved Successfully", {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "light",
-        transition: Bounce,
-      });
+      const res = await fetch(
+        "https://passwordmanager-yoe6.onrender.com/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(newentry),
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to save password");
+      }
+
+      toast.success("Password Saved Successfully");
+
       setpasswordArray([...passwordArray, newentry]);
-    // localStorage.setItem("passwords", JSON.stringify([...passwordArray, {...form , id :  uuidv4()}]));
-    console.log([...passwordArray, newentry]);
-    setform({ site: "", username : "" , password : ""})
-  }
-    else{
-      toast("Password Not saved ", {
-      position: "top-right",
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: false,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: "light",
-      transition: Bounce,
-    });
+
+      setform({
+        site: "",
+        username: "",
+        password: "",
+      });
+
+    } catch (error) {
+      console.error(error);
+      toast.error("Password could not be saved");
     }
-  };
+  } else {
+    toast.error("Please enter valid details");
+  }
+  }
+
 
   const deletePassword = async (id) => {
    console.log("delete ID is " , id)
@@ -307,6 +315,7 @@ const Manager = () => {
       </div>
     </>
   );
+
 };
 
 export default Manager;
